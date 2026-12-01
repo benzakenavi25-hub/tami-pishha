@@ -41,7 +41,7 @@
     return '<picture><source type="image/webp" srcset="' + set(".webp") + '" sizes="' + sizes + '">' +
       '<img class="fill" src="' + b + '.jpg" srcset="' + set(".jpg") + '" sizes="' + sizes + '" width="' + item.w + '" height="' + item.h + '"' +
       ' alt="' + esc(item.alt || "") + '"' + (opts.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' +
-      (item.pos ? ' style="--pos:' + item.pos + '"' : "") + ' data-ph="' + esc(item.alt || "תמונה") + '"></picture>';
+      (item.pos ? ' style="--pos:' + item.pos + (item.posm ? ";--posm:" + item.posm : "") + '"' : "") + ' data-ph="' + esc(item.alt || "תמונה") + '"></picture>';
   }
   // Never fail: a broken image becomes its placeholder
   function guardMedia() {
@@ -53,11 +53,10 @@
     });
   }
 
-  /* Section head: a strand segment, then the label + title with the 7-strand split behind them */
+  /* The strand line: one gold line that ends in a small gold bead */
+  var SEG = '<div class="seg" aria-hidden="true"><i></i><b></b></div>';
   function head(s, id, sub) {
-    return '<div class="seg" aria-hidden="true"><i></i></div>' +
-      '<header class="sh"><svg class="strands" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>' +
-      '<span class="caps">' + esc(s.label) + '</span><h2 class="h2" id="' + id + '-title">' + esc(s.title) + "</h2>" +
+    return SEG + '<header class="sh"><span class="caps">' + esc(s.label) + '</span><h2 class="h2" id="' + id + '-title">' + esc(s.title) + "</h2>" +
       (sub ? '<p class="sh-sub">' + esc(sub) + "</p>" : "") + "</header>";
   }
   function arrows(label) {
@@ -114,33 +113,26 @@
     var strips = "";
     for (var i = 0; i < 9; i++) strips += '<span class="strip" style="left:calc(100% / 9 * ' + i + ')"><i></i></span>';
     var steps = t.steps.map(function (s, i) {
-      return '<li class="t-fade"><span class="num" aria-hidden="true">' + pad2(i + 1) + "</span><h3>" + esc(s.title) + "</h3><p>" + esc(s.text) +
+      return '<li class="rv" style="--d:' + (0.1 + i * 0.1) + 's"><span class="num" aria-hidden="true">' + pad2(i + 1) + "</span><h3>" + esc(s.title) + "</h3><p>" + esc(s.text) +
         (s.fact ? " " + esc(s.fact.label) + " " + val(C.facts[s.fact.key]) : "") + "</p></li>";
     }).join("");
     $(".treatment").innerHTML = head(t, "treatment") +
       '<div class="pin"><div class="stage">' +
-        '<figure class="curtain rect">' + media + '<div aria-hidden="true">' + strips + "</div>" +
-          (t.video ? "" : '<figcaption class="reel-note">' + esc(t.note) + "</figcaption>") + "</figure>" +
-        '<div class="t-copy"><h3 class="h3 t-fade">' + esc(t.headline) + '</h3><ol class="t-steps">' + steps + "</ol></div>" +
+        '<figure class="curtain rect">' + media + '<div aria-hidden="true">' + strips + "</div></figure>" +
+        '<div class="t-copy"><h3 class="h3 rv">' + esc(t.headline) + '</h3><ol class="t-steps">' + steps + "</ol></div>" +
       "</div></div>" +
       '<div class="promise"><p class="rv">' + esc(t.promise).replace(/(\d+%)/, '<span class="en">$1</span>') + "</p></div>";
   }
 
   function renderLoyalty() {
     var l = C.loyalty;
-    var cards = l.reviews.map(function (r) {
-      if (r.photo) return '<figure class="rc"><div class="rect">' + pic(r.photo, { sizes: "250px" }) + "</div><figcaption>" + esc(r.caption) + "</figcaption></figure>";
-      if (r.text) return '<div class="rc"><blockquote class="rc-text"><q>' + esc(r.text) + "</q><cite>— " + esc(r.by) + "</cite></blockquote></div>";
-      return '<div class="rc"><div class="rect">' + ph(r.ph) + "</div></div>";
-    }).join("");
     $(".loyalty").innerHTML = head(l, "loyalty") +
       '<div class="wrap sec-body">' +
         '<div class="ring"><svg aria-hidden="true" focusable="false"></svg>' +
-          '<div class="ring-copy"><blockquote><p>' + esc(l.quote) + "</p></blockquote><cite>— " + esc(l.by) + "</cite>" +
           '<div class="count" aria-hidden="true"><b>1</b><span class="caps">YEARS</span></div></div>' +
-        "</div>" +
-        '<div class="reviews"><div class="row-head"><h3 class="row-t">' + esc(l.reviewsLabel) + "</h3>" + arrows("המלצות") + "</div>" +
-          '<div class="rail" tabindex="0" role="region" aria-label="' + esc(l.reviewsLabel) + '">' + cards + "</div></div>" +
+        '<blockquote class="l-quote rv"><p>' + esc(l.quote) + "</p><cite>— " + esc(l.by) + "</cite></blockquote>" +
+        '<figure class="rect l-photo rv">' + pic(l.photo, { sizes: "(min-width: 960px) 900px, 90vw" }) + "</figure>" +
+        '<blockquote class="l-quote l-quote--2 rv"><p>' + esc(l.quote2) + "</p><cite>— " + esc(l.by) + "</cite></blockquote>" +
       "</div>";
   }
 
@@ -148,12 +140,11 @@
     var b = C.beads;
     var beads = b.steps.map(function () { return '<span class="bead"></span>'; }).join("");
     var steps = b.steps.map(function (s) {
-      return '<li><div class="b-in"><h3>' + esc(s.title) + "</h3>" +
-        (s.fact ? "<p>" + esc(s.fact.label) + " " + val(C.facts[s.fact.key]) + "</p>" : "") + "</div></li>";
+      return '<li><div class="b-in"><h3>' + esc(s.title) + "</h3></div></li>";
     }).join("");
     $(".beads").innerHTML = head(b, "beads") +
       '<div class="wrap sec-body split">' +
-        '<div class="rect media rv">' + pic(b.media) + "</div>" +
+        '<div class="rect media rv">' + pic(b.media, { sizes: "(min-width: 960px) 440px, 90vw" }) + "</div>" +
         '<div class="b-copy"><h3 class="h3 rv">' + esc(b.headline) + "</h3>" +
           '<div class="b-steps"><span class="b-strand" aria-hidden="true"></span><span aria-hidden="true">' + beads + "</span><ol>" + steps + "</ol></div>" +
           "<p>" + waLink(b.link, "link") + "</p></div>" +
@@ -166,12 +157,12 @@
       return '<article class="cert rv" style="--d:' + i * 0.12 + 's"><div class="cert-in">' +
         '<img src="assets/logo/tp-monogram.png" width="60" height="45" alt="" loading="lazy" decoding="async">' +
         '<span class="en">' + esc(c.en) + "</span><h3>" + esc(c.he) + "</h3>" +
-        "<dl>" + a.details.map(function (d) { return "<div><dt>" + esc(d) + "</dt><dd>" + val(null) + "</dd></div>"; }).join("") + "</dl>" +
+        '<p class="cert-line">' + esc(a.line) + "</p>" +
         waLink({ label: a.cta, wa: a.waTemplate.replace("{course}", c.he) }, "link") +
         '</div><span class="foil" aria-hidden="true"></span></article>';
     }).join("");
     $(".academy").innerHTML = head(a, "academy", a.sub) +
-      '<div class="wrap sec-body"><div class="certs">' + certs + '</div><div class="rect a-media rv">' + pic(a.media) + "</div></div>";
+      '<div class="wrap sec-body"><div class="certs">' + certs + '</div><figure class="rect a-media rv">' + pic(a.media, { sizes: "(min-width: 720px) 620px, 90vw" }) + "</figure></div>";
   }
 
   function renderResults() {
@@ -180,8 +171,9 @@
       return '<div class="panel" style="--i:' + Math.min(i, 9) + '">' + pic(it, { sizes: "(min-width: 960px) 270px, 42vw" }) + "</div>";
     }).join("");
     $(".results").innerHTML = head(r, "results") +
-      '<div class="wrap sec-body"><div class="row-head row-head--end">' + arrows("עבודות") + "</div>" +
+      '<div class="wrap sec-body">' +
         '<div class="rail" tabindex="0" role="region" aria-label="' + esc(r.title) + '">' + panels + "</div>" +
+        '<div class="rail-nav"><div class="dots" aria-hidden="true">' + r.items.map(function () { return "<i></i>"; }).join("") + "</div>" + arrows("עבודות") + "</div>" +
         '<p class="r-more"><a class="link" href="' + C.contact.instagram + '" target="_blank" rel="noopener">' + esc(r.more) + "</a></p></div>";
   }
 
@@ -189,9 +181,8 @@
     var a = C.about;
     $(".about").innerHTML = head(a, "about") +
       '<div class="wrap sec-body about-grid">' +
-        '<div class="about-media rv"><figure class="oval"><div class="oval-ring">' + pic(a.portrait, { sizes: "330px" }) + "</div></figure>" +
-          '<div class="rect side">' + pic(a.side, { sizes: "160px" }) + "</div></div>" +
-        '<div class="letter"><p class="rv">' + esc(a.letter).replace("{years}", val(C.facts.years)) + "</p>" +
+        '<div class="about-media rv"><figure class="oval"><div class="oval-ring">' + pic(a.portrait, { sizes: "330px" }) + "</div></figure></div>" +
+        '<div class="letter"><p class="rv">' + esc(a.letter) + "</p>" +
           '<svg class="sig" viewBox="0 0 150 64" role="img" aria-label="' + esc(a.signature) + '"><text x="75" y="50" text-anchor="middle">' + esc(a.signature) + "</text></svg></div>" +
       "</div>";
   }
@@ -219,7 +210,7 @@
     ].map(function (r) { return '<li><span class="caps">' + r[0] + "</span>" + r[1] + "</li>"; }).join("");
     $(".booking").innerHTML = head(b, "booking") +
       '<div class="wrap sec-body"><div class="book-cta rv">' + waLink(b.primary, "btn") + '</div><ul class="info rv">' + info + "</ul></div>";
-    $("#ftr").innerHTML = '<div class="seg" aria-hidden="true"><i></i></div><span class="end-bead" aria-hidden="true"></span>' +
+    $("#ftr").innerHTML = SEG +
       '<img src="assets/logo/tp-monogram.png" width="72" height="54" alt="' + esc(C.brand.he) + '" loading="lazy" decoding="async">' +
       '<span class="caps">' + esc(C.footer.line) + "</span><p>© " + new Date().getFullYear() + " " + esc(C.brand.he) + "</p>";
   }
@@ -372,61 +363,42 @@
 
   /* ---------- 3 · the strand line ---------- */
   function initStrands() {
+    // Each segment draws down, then its bead settles at the end
     $$(".seg").forEach(function (seg) {
-      var i = $("i", seg), bead = seg.nextElementSibling && seg.nextElementSibling.classList.contains("end-bead") ? seg.nextElementSibling : null;
+      var line = $("i", seg), bead = $("b", seg);
       track(seg, function (y, o) { return range(y, o, 0.08, o.h + VH * 0.15); }, function (p) {
-        i.style.transform = "scaleY(" + p.toFixed(4) + ")";
-        if (bead) bead.style.transform = "scale(" + clamp((p - 0.8) / 0.2).toFixed(3) + ")";
-      });
-    });
-    $$(".sh").forEach(function (sh) {
-      var svg = $(".strands", sh), paths = [];
-      track(sh, function (y, o) { return range(y, o, 0.08, o.h + VH * 0.3); }, function (p) {
-        var off = (1 - p).toFixed(4);
-        for (var j = 0; j < paths.length; j++) paths[j].style.strokeDashoffset = off;
-      }, function (o) {
-        // 7 parallel strands, 6px apart: split from one point, run straight, rejoin below the title
-        var H = Math.round(o.h), f = Math.min(56, H * 0.2), d = "";
-        for (var j = 0; j < 7; j++) {
-          var x = 30 + (j - 3) * 6;
-          d += '<path pathLength="1" d="M30 0C30 ' + (f * 0.55).toFixed(1) + " " + x + " " + (f * 0.45).toFixed(1) + " " + x + " " + f.toFixed(1) +
-            "V" + (H - f).toFixed(1) + "C" + x + " " + (H - f * 0.45).toFixed(1) + " 30 " + (H - f * 0.55).toFixed(1) + " 30 " + H + '"/>';
-        }
-        svg.setAttribute("viewBox", "0 0 60 " + H);
-        svg.innerHTML = d;
-        paths = $$("path", svg);
-        o.last = null; // repaint dash offsets onto the new paths
+        line.style.transform = "scaleY(" + clamp(p / 0.85).toFixed(4) + ")";
+        bead.style.transform = "scale(" + clamp((p - 0.8) / 0.2).toFixed(3) + ")";
       });
     });
   }
 
   /* ---------- 4 · treatment: silk curtain ---------- */
+  /* Driven by the frame's own (un-pinned) position: starts as its top enters the bottom of the viewport,
+     done when its center reaches the viewport center, so the frame is never fully empty on screen. */
   function initCurtain() {
-    var pin = $(".treatment .pin");
+    var pin = $(".treatment .pin"), stage = $(".treatment .stage"), frame = $(".treatment .curtain");
     var strips = $$(".treatment .strip").map(function (s, i) { return { el: s, line: $("i", s), o: Math.abs(i - 4) }; });
     var media = $(".treatment .curtain .fill");
-    var fades = $$(".treatment .t-fade");
-    track(pin, function (y, o) { return clamp((y - o.top) / Math.max(1, o.h - VH)); }, function (P) {
-      var q = clamp(P / 0.62);
+    var fTop = 0, fH = 0;
+    track(pin, function (y) { return clamp((y + VH - fTop) / Math.max(1, VH / 2 + fH / 2)); }, function (P) {
       strips.forEach(function (s) {
-        var t = smooth(clamp((q - s.o * 0.11) / 0.56));
+        var t = smooth(clamp((P - s.o * 0.11) / 0.56));
         s.el.style.transform = "translateY(" + (t * 101).toFixed(2) + "%)";
         s.line.style.opacity = (1 - clamp(t * 1.6)).toFixed(3);
       });
       if (media) media.style.transform = "scale(" + (1 + 0.06 * P).toFixed(4) + ")";
-      var tt = clamp((P - 0.5) / 0.3);
-      fades.forEach(function (el, j) {
-        var e = smooth(clamp(tt * 1.75 - j * 0.25));
-        el.style.opacity = e.toFixed(3);
-        el.style.transform = "translateY(" + ((1 - e) * 14).toFixed(1) + "px)";
-      });
+    }, function (o) {
+      // Natural position: pin top + offsets inside the (not yet stuck) stage
+      fTop = o.top + stage.offsetTop + frame.offsetTop;
+      fH = frame.offsetHeight;
     });
   }
 
   /* ---------- 5 · loyalty: 14 rings ---------- */
   function initRing() {
     var ring = $(".loyalty .ring"), svg = $("svg", ring), num = $(".count b", ring);
-    var n = C.loyalty.years, ticks = [], mode = "", shown = 0;
+    var n = C.loyalty.years, ticks = [], shown = 0;
     track(ring, function (y, o) { return range(y, o, 0.2, o.h * 0.5 + VH * 0.35); }, function (P) {
       var c = P * n;
       ticks.forEach(function (t, i) {
@@ -436,23 +408,19 @@
       });
       var v = Math.max(1, Math.min(n, Math.ceil(c - 0.02)));
       if (v !== shown) { shown = v; num.textContent = v; }
-    }, function (o) {
-      var wide = window.innerWidth >= 720, m = wide ? "w" : "n";
-      if (m === mode) return;
-      mode = m;
-      var W = wide ? 880 : 340, H = wide ? 540 : 440, cx = W / 2, cy = H / 2, rx = cx - 14, ry = cy - 14, out = "";
-      out += '<ellipse class="ell" cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '"/>';
-      for (var i = 0; i < n; i++) {
-        var a = -Math.PI / 2 + (i / n) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
-        var px = cx + rx * ca, py = cy + ry * sa, nx = ca / rx, ny = sa / ry, nl = Math.hypot(nx, ny), L = 10;
-        nx /= nl; ny /= nl;
-        out += '<line class="tick" x1="' + (px - nx * L).toFixed(1) + '" y1="' + (py - ny * L).toFixed(1) + '" x2="' + (px + nx * L).toFixed(1) + '" y2="' + (py + ny * L).toFixed(1) + '"/>';
-      }
-      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-      svg.innerHTML = out;
-      ticks = $$(".tick", svg);
-      o.last = null;
     });
+    // A 5:4 ellipse of short ticks
+    var W = 500, H = 400, cx = W / 2, cy = H / 2, rx = cx - 14, ry = cy - 14, out = "";
+    out += '<ellipse class="ell" cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '"/>';
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + (i / n) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      var px = cx + rx * ca, py = cy + ry * sa, nx = ca / rx, ny = sa / ry, nl = Math.hypot(nx, ny), L = 10;
+      nx /= nl; ny /= nl;
+      out += '<line class="tick" x1="' + (px - nx * L).toFixed(1) + '" y1="' + (py - ny * L).toFixed(1) + '" x2="' + (px + nx * L).toFixed(1) + '" y2="' + (py + ny * L).toFixed(1) + '"/>';
+    }
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = out;
+    ticks = $$(".tick", svg);
   }
 
   /* ---------- 6 · beads on a strand ---------- */
@@ -486,25 +454,31 @@
     });
   }
 
-  /* ---------- horizontal rails: snap + drag + arrows ---------- */
+  /* ---------- results rail: native swipe + snap, dots, arrows; mouse drag only on fine pointers ---------- */
   function initRail(rail) {
-    var wrap = rail.parentNode, prev = $(".prev", wrap), next = $(".next", wrap);
-    var rtl = getComputedStyle(rail).direction === "rtl";
+    var nav = rail.nextElementSibling, prev = $(".prev", nav), next = $(".next", nav), dots = $$(".dots i", nav);
+    var rtl = getComputedStyle(rail).direction === "rtl", dir = rtl ? -1 : 1, active = -1, raf = 0;
     var step = function () { var c = rail.firstElementChild; return c ? c.offsetWidth + 14 : 300; };
     var update = function () {
-      if (!prev) return;
-      var x = Math.abs(rail.scrollLeft);
+      raf = 0;
+      var x = Math.abs(rail.scrollLeft), max = rail.scrollWidth - rail.clientWidth;
       prev.disabled = x < 4;
-      next.disabled = x + rail.clientWidth >= rail.scrollWidth - 4;
+      next.disabled = x >= max - 4;
+      var i = x >= max - 4 ? dots.length - 1 : Math.round(x / step());
+      if (i !== active && dots[i]) {
+        if (dots[active]) dots[active].classList.remove("on");
+        dots[i].classList.add("on");
+        active = i;
+      }
     };
-    if (prev) {
-      prev.addEventListener("click", function () { rail.scrollBy({ left: (rtl ? 1 : -1) * step(), behavior: reduce ? "auto" : "smooth" }); });
-      next.addEventListener("click", function () { rail.scrollBy({ left: (rtl ? -1 : 1) * step(), behavior: reduce ? "auto" : "smooth" }); });
-    }
-    rail.addEventListener("scroll", update, { passive: true });
+    var go = function (d) { rail.scrollBy({ left: d * dir * step(), behavior: reduce ? "auto" : "smooth" }); };
+    prev.addEventListener("click", function () { go(-1); });
+    next.addEventListener("click", function () { go(1); });
+    rail.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     window.addEventListener("resize", update, { passive: true });
     update();
-    // Mouse drag (touch scrolls natively)
+
+    if (!window.matchMedia("(pointer: fine)").matches) return;
     var x0 = 0, s0 = 0, down = false, moved = false;
     rail.addEventListener("pointerdown", function (e) {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
@@ -577,7 +551,7 @@
   initRing();
   initBeads();
   initParallax();
-  $$(".rail").forEach(initRail);
+  initRail($(".results .rail"));
   initFaq();
   initVideos();
   initReveal();

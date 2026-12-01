@@ -22,12 +22,8 @@ window.SITE_CONFIG = {
 
   // Unknown facts → X pill until Tami confirms them
   facts: {
-    years: null,
     duration: null,
-    lasts: null,
-    prices: null,
-    beadMethod: null,
-    beadCare: null
+    lasts: null
   },
 
   nav: [
@@ -48,7 +44,7 @@ window.SITE_CONFIG = {
     title: "שיער חלק. כמו משי.",
     sub: "מומחית להחלקות שיער, תוספות בשיטת החרוזים וקורסים מקצועיים",
     stats: [
-      { value: null, text: "שנות ניסיון" },
+      { value: "14", text: "שנים של לקוחות חוזרות" },
       { value: "100%", text: "חלק בהתחייבות" }
     ],
     primary: { label: "לתיאום בוואטסאפ", wa: "היי תמי, הגעתי מהאתר ואשמח לתאם החלקה" },
@@ -64,7 +60,6 @@ window.SITE_CONFIG = {
     media: { src: "assets/img/result-dark-gloss", w: 685, h: 913, small: 480, alt: "שיער כהה, חלק ומבריק אחרי החלקה אצל תמי", pos: "50% 35%" },
     // Set `video: { src: "assets/video/x.mp4", poster: "assets/video/x.jpg" }` to swap the still for a reel
     video: null,
-    note: "אפשר להחליף ברילס",
     headline: "החלקה אחת. שיער חלק לאורך זמן.",
     steps: [
       { title: "ייעוץ ובדיקת השיער", text: "בודקות ביחד את סוג השיער ומה מתאים לו." },
@@ -80,28 +75,20 @@ window.SITE_CONFIG = {
     quote: "אם היא חוזרת אליי 14 שנה, כנראה שאני עושה עבודה טובה",
     by: "תמי",
     years: 14,
-    reviewsLabel: "מה הן מספרות",
-    reviews: [
-      { photo: { src: "assets/img/tami-at-work", w: 514, h: 470, alt: "תמי מחליקה שיער ללקוחה בסלון", pos: "50% 40%" }, caption: "14 שנים ביחד" },
-      { text: "שנתיים אחרי ההחלקה האחרונה שלה… ככה אני אוהבת שאתן חוזרות", by: "תמי" },
-      { ph: "צילום מסך של המלצה" },
-      { ph: "צילום מסך של המלצה" },
-      { ph: "צילום מסך של המלצה" },
-      { ph: "צילום מסך של המלצה" },
-      { ph: "צילום מסך של המלצה" },
-      { photo: { src: "assets/img/tami-with-client", w: 514, h: 530, alt: "תמי מחבקת לקוחה בסלון", pos: "40% 30%" }, caption: "יותר ממספרה — זאת האווירה" }
-    ]
+    // pos = desktop 16:10 crop, posm = mobile 4:5 crop
+    photo: { src: "assets/img/tami-at-work", w: 514, h: 470, alt: "תמי מחליקה שיער ללקוחה בסלון", pos: "50% 62%", posm: "84% 50%" },
+    quote2: "שנתיים אחרי ההחלקה האחרונה שלה… ככה אני אוהבת שאתן חוזרות"
   },
 
   beads: {
     label: "BEAD EXTENSIONS",
     title: "תוספות בשיטת החרוזים",
-    media: { ph: "תוספות בשיטת החרוזים — לפני/אחרי" },
+    media: { src: "assets/img/result-dark-reception", w: 514, h: 913, alt: "שיער כהה, ארוך וחלק בסלון של תמי", pos: "55% 45%" },
     headline: "אורך ונפח, בהתאמה אישית.",
     steps: [
       { title: "התאמת גוון ומרקם לשיער שלך" },
-      { title: "שיטת החרוזים", fact: { label: "חום או דבק", key: "beadMethod" } },
-      { title: "תחזוקה", fact: { label: "כל כמה זמן", key: "beadCare" } }
+      { title: "שיטת החרוזים" },
+      { title: "תחזוקה" }
     ],
     link: { label: "לפרטים בוואטסאפ", wa: "היי תמי, אשמח לפרטים על תוספות שיער בשיטת החרוזים" }
   },
@@ -114,10 +101,10 @@ window.SITE_CONFIG = {
       { en: "STRAIGHTENING COURSE", he: "קורס החלקות שיער" },
       { en: "BEAD EXTENSIONS COURSE", he: "קורס תוספות בשיטת החרוזים" }
     ],
-    details: ["למי זה מתאים", "משך", "מה מקבלים"],
-    cta: "לפרטים על המחזור הבא",
+    line: "הכשרה מקצועית מעשית אצל תמי",
+    cta: "לפרטים ותאריכים",
     waTemplate: "היי תמי, אשמח לפרטים על {course}",
-    media: { ph: "תמונה מהקורס / בוגרות" }
+    media: { src: "assets/img/tami-with-client", w: 514, h: 530, alt: "תמי עם לקוחה בסלון", pos: "50% 42%" }
   },
 
   results: {
@@ -142,9 +129,7 @@ window.SITE_CONFIG = {
     label: "ABOUT",
     title: "קצת עליי",
     portrait: { src: "assets/img/tami-portrait", w: 360, h: 450, alt: "תמי פיסחה, מומחית להחלקות שיער", pos: "50% 30%" },
-    side: { src: "assets/img/tami-salon-door", w: 514, h: 425, alt: "תמי פותחת את דלת הסלון בבוקר", pos: "60% 30%" },
-    // {years} is replaced by facts.years (or an X pill)
-    letter: "אני תמי. כבר {years} שנים שאני מחליקה שיער, ומה שהכי משמח אותי זה לקוחות שחוזרות אליי שנה אחרי שנה. אצלי כל החלקה נעשית בסבלנות ובדיוק, כי השיער שלך מגיע לו.",
+    letter: "אני תמי. אני מחליקה שיער, ומה שהכי משמח אותי זה לקוחות שחוזרות אליי שנה אחרי שנה. אצלי כל החלקה נעשית בסבלנות ובדיוק, כי השיער שלך מגיע לו.",
     signature: "Tami"
   },
 
