@@ -169,9 +169,11 @@ ol, ul { padding: 0; list-style: none; }
 .drawer {
   position: fixed; inset: 0; z-index: 65; background: var(--sand);
   display: grid; grid-template-rows: 1fr auto; padding: calc(var(--hdr) + 24px) var(--gut) 32px;
-  opacity: 0; transition: opacity .5s var(--ease);
+  opacity: 0; pointer-events: none; transition: opacity .5s var(--ease);
 }
-.drawer.open { opacity: 1; }
+/* `display: grid` above would override [hidden]; a closed drawer must never sit over the page */
+.drawer[hidden] { display: none; }
+.drawer.open { opacity: 1; pointer-events: auto; }
 .drawer-nav { align-self: center; justify-self: center; text-align: center; }
 .drawer-nav li { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 45ms + 80ms); }
 .drawer.open .drawer-nav li { opacity: 1; transform: none; }
@@ -248,10 +250,6 @@ ol, ul { padding: 0; list-style: none; }
 .l-quote { max-width: 28ch; margin: 36px auto 0; display: grid; gap: 12px; text-align: center; }
 .l-quote p { font: 200 clamp(22px, 3.1vw, 36px)/1.35 var(--f-he); }
 .l-quote cite { font-style: normal; font-size: 14px; color: var(--muted); }
-.l-photo { width: min(100%, 900px); margin: clamp(56px, 9vh, 96px) auto 0; aspect-ratio: 4 / 5; }
-.l-photo .fill { object-position: var(--posm, var(--pos)); }
-.l-quote--2 { margin-top: 28px; }
-.l-quote--2 p { font-size: clamp(20px, 2.4vw, 28px); }
 
 /* ---------- results rail ---------- */
 .rail {
@@ -317,7 +315,10 @@ ol, ul { padding: 0; list-style: none; }
   80% { opacity: 1; }
   100% { transform: translateX(260%) skewX(-12deg); opacity: 0; }
 }
-.a-media { width: min(100%, 620px); margin: 22px auto 0; aspect-ratio: 4 / 3; border-color: rgba(179, 138, 94, .3); }
+.a-media { width: min(100%, 620px); margin: 22px auto 0; aspect-ratio: 4 / 3; border-color: rgba(179, 138, 94, .3); background: transparent; }
+.academy .ph { background: rgba(245, 236, 226, .05); border: 1px dashed rgba(201, 182, 161, .45); color: #D9CBBB; }
+.academy .ph b { color: #C9B6A1; }
+.academy .ph svg { stroke: #C9B6A1; }
 
 /* ---------- 8 · results: falling strands ---------- */
 .results .rail { margin-top: -40px; }
@@ -397,8 +398,6 @@ ol, ul { padding: 0; list-style: none; }
   .pin { height: 140vh; }
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 64px; }
   .curtain { width: auto; height: min(52svh, 80vw); }
-  .l-photo { aspect-ratio: 16 / 10; }
-  .l-photo .fill { object-position: var(--pos); }
 }
 @media (min-width: 960px) {
   .hdr-cta { font-size: 15px; }

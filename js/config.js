@@ -74,10 +74,7 @@ window.SITE_CONFIG = {
     title: "חוזרות אליי",
     quote: "אם היא חוזרת אליי 14 שנה, כנראה שאני עושה עבודה טובה",
     by: "תמי",
-    years: 14,
-    // pos = desktop 16:10 crop, posm = mobile 4:5 crop
-    photo: { src: "assets/img/tami-at-work", w: 514, h: 470, alt: "תמי מחליקה שיער ללקוחה בסלון", pos: "50% 62%", posm: "84% 50%" },
-    quote2: "שנתיים אחרי ההחלקה האחרונה שלה… ככה אני אוהבת שאתן חוזרות"
+    years: 14
   },
 
   beads: {
@@ -104,7 +101,7 @@ window.SITE_CONFIG = {
     line: "הכשרה מקצועית מעשית אצל תמי",
     cta: "לפרטים ותאריכים",
     waTemplate: "היי תמי, אשמח לפרטים על {course}",
-    media: { src: "assets/img/tami-with-client", w: 514, h: 530, alt: "תמי עם לקוחה בסלון", pos: "50% 42%" }
+    media: { ph: "תמונה מהקורס / בוגרות" }
   },
 
   results: {

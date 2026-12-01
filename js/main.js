@@ -41,7 +41,7 @@
     return '<picture><source type="image/webp" srcset="' + set(".webp") + '" sizes="' + sizes + '">' +
       '<img class="fill" src="' + b + '.jpg" srcset="' + set(".jpg") + '" sizes="' + sizes + '" width="' + item.w + '" height="' + item.h + '"' +
       ' alt="' + esc(item.alt || "") + '"' + (opts.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' +
-      (item.pos ? ' style="--pos:' + item.pos + (item.posm ? ";--posm:" + item.posm : "") + '"' : "") + ' data-ph="' + esc(item.alt || "תמונה") + '"></picture>';
+      (item.pos ? ' style="--pos:' + item.pos + '"' : "") + ' data-ph="' + esc(item.alt || "תמונה") + '"></picture>';
   }
   // Never fail: a broken image becomes its placeholder
   function guardMedia() {
@@ -131,8 +131,6 @@
         '<div class="ring"><svg aria-hidden="true" focusable="false"></svg>' +
           '<div class="count" aria-hidden="true"><b>1</b><span class="caps">YEARS</span></div></div>' +
         '<blockquote class="l-quote rv"><p>' + esc(l.quote) + "</p><cite>— " + esc(l.by) + "</cite></blockquote>" +
-        '<figure class="rect l-photo rv">' + pic(l.photo, { sizes: "(min-width: 960px) 900px, 90vw" }) + "</figure>" +
-        '<blockquote class="l-quote l-quote--2 rv"><p>' + esc(l.quote2) + "</p><cite>— " + esc(l.by) + "</cite></blockquote>" +
       "</div>";
   }
 
