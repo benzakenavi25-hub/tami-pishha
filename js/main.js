@@ -456,7 +456,7 @@
 
   /* ---------- results rail: native swipe + snap, dots, arrows; mouse drag only on fine pointers ---------- */
   function initRail(rail) {
-    var nav = rail.nextElementSibling, prev = $(".prev", nav), next = $(".next", nav), dots = $$(".dots i", nav);
+    var nav = rail.nextElementSibling, prev = $(".prev", nav), next = $(".next", nav), dots = $$(".dots i", nav), cards = $$(".panel", rail);
     var rtl = getComputedStyle(rail).direction === "rtl", dir = rtl ? -1 : 1, active = -1, raf = 0;
     var step = function () { var c = rail.firstElementChild; return c ? c.offsetWidth + 14 : 300; };
     var update = function () {
@@ -464,7 +464,16 @@
       var x = Math.abs(rail.scrollLeft), max = rail.scrollWidth - rail.clientWidth;
       prev.disabled = x < 4;
       next.disabled = x >= max - 4;
-      var i = x >= max - 4 ? dots.length - 1 : Math.round(x / step());
+      // Cards snap to center: the active dot is the card closest to the scroller's center (edges pin first/last)
+      var i = 0;
+      if (x >= max - 4) i = dots.length - 1;
+      else if (x >= 4) {
+        var rr = rail.getBoundingClientRect(), mid = rr.left + rr.width / 2, best = Infinity;
+        cards.forEach(function (c, j) {
+          var b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid);
+          if (d < best) { best = d; i = j; }
+        });
+      }
       if (i !== active && dots[i]) {
         if (dots[active]) dots[active].classList.remove("on");
         dots[i].classList.add("on");
